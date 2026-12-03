@@ -15,12 +15,14 @@ import {
   Sparkles,
   Ticket,
   Clapperboard,
+  KeyRound,
 } from "lucide-react";
 import { getMyPlatformRoles, getMySpaces, requireUser } from "@/lib/auth/dal";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { Badge } from "@/components/ui/badge";
 import { SignOutButton } from "@/components/sign-out-button";
 import { pluralSl } from "@/lib/format";
+import { StatusNotice } from "./status-notice";
 
 export const metadata: Metadata = { title: "Moj Mekko" };
 
@@ -47,6 +49,7 @@ async function Content() {
   return (
     <div className="space-y-5">
       <h1 className="font-display text-3xl font-extrabold tracking-tight">Moj Mekko</h1>
+      <StatusNotice />
 
       <section
         className="rounded-[var(--radius-card)] bg-surface p-4 shadow-[var(--shadow-card)]"
@@ -125,6 +128,12 @@ async function Content() {
           icon={<Eye aria-hidden="true" className="size-6" />}
           title="Profil in zasebnost"
           desc="Ime, opis, kraj, kdo vidi tvoj profil, e-poštne novice"
+        />
+        <Row
+          href="/nastavi-geslo"
+          icon={<KeyRound aria-hidden="true" className="size-6" />}
+          title="Spremeni geslo"
+          desc="Nastavi novo geslo za prijavo"
         />
         <Row
           href="/moj-mekko/zanimanja"

@@ -1,0 +1,22 @@
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; color: #2a1f1a">
+  <h2 style="margin: 0 0 12px">Dobrodošel/-a v Mekku!</h2>
+  <p>Še en klik in tvoj račun je pripravljen. Potrdi svoj e-poštni naslov:</p>
+  <p style="margin: 24px 0">
+    <a
+      href="{{ .SiteURL }}/auth/potrditev?token_hash={{ .TokenHash }}&type=signup"
+      style="
+        background: #e0573a;
+        color: #ffffff;
+        padding: 12px 20px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: bold;
+      "
+      >Potrdi e-pošto</a
+    >
+  </p>
+  <p style="color: #6b5b52; font-size: 14px">
+    Povezava velja 24 ur. Če se nisi registriral/-a, to sporočilo prezri.
+  </p>
+  <p style="color: #6b5b52; font-size: 12px">Mekko · ustvarjalni dogodki v Sloveniji</p>
+</div>

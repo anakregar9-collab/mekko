@@ -214,6 +214,7 @@ test("every page fits the screen and has no serious accessibility issues", async
       "/moj-mekko/podatki",
       "/moj-mekko/karte",
       "/moj-mekko/tecaji",
+      "/nastavi-geslo",
       "/pogoji",
       "/zasebnost",
       "/organizator",
@@ -249,7 +250,16 @@ test("every page fits the screen and has no serious accessibility issues", async
   const guest = await (await browser.newContext()).newPage();
   await audit(
     guest,
-    ["/", eventSlug, ideaPath, `/prostori/${slug}`, `/tecaji/${courseSlug}`, "/prijava", "/pogoji"],
+    [
+      "/",
+      eventSlug,
+      ideaPath,
+      `/prostori/${slug}`,
+      `/tecaji/${courseSlug}`,
+      "/prijava",
+      "/pozabljeno-geslo",
+      "/pogoji",
+    ],
     issues,
     `${project}-guest`,
   );

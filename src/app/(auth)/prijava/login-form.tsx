@@ -2,7 +2,9 @@
 
 import { useActionState, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { describedBy, Field, FormMessage, inputCls, SubmitButton } from "@/components/forms";
+import Link from "next/link";
+import { describedBy, Field, FormMessage, inputCls, SubmitButton, type FormState } from "@/components/forms";
+import { resendConfirmation } from "../password-actions";
 import { cn } from "@/lib/cn";
 import { register, signIn, type AuthState } from "../actions";
 
@@ -11,6 +13,7 @@ export function LoginForm() {
   const next = params.get("naprej") ?? "";
   const signedOut = params.get("odjava") === "1";
   const deletionRequested = params.get("izbris") === "1";
+  const badLink = params.get("napaka") === "povezava";
   const [mode, setMode] = useState<"login" | "register">("login");
   const [loginState, loginAction] = useActionState<AuthState, FormData>(signIn, { mode: "login" });
   const [registerState, registerAction] = useActionState<AuthState, FormData>(register, { mode: "register" });
@@ -52,6 +55,15 @@ export function LoginForm() {
           data-testid="deletion-requested"
         >
           Račun bo izbrisan čez 30 dni. Do takrat se lahko prijaviš in izbris prekličeš.
+        </p>
+      )}
+      {badLink && !state.message && (
+        <p
+          role="alert"
+          className="rounded-2xl bg-brand-soft p-3 text-sm text-brand-strong"
+          data-testid="bad-link"
+        >
+          Povezava ni veljavna ali je potekla. Prijavi se ali zahtevaj novo povezavo.
         </p>
       )}
       {signedOut && mode === "login" && !state.message && (
@@ -105,6 +117,30 @@ export function LoginForm() {
           {mode === "login" ? "Prijavi se" : "Ustvari račun"}
         </SubmitButton>
       </form>
+      {mode === "login" && (
+        <Link
+          href="/pozabljeno-geslo"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-strong underline"
+        >
+          Pozabljeno geslo?
+        </Link>
+      )}
+      {state.needsConfirmation && state.values?.email && <ResendConfirmation email={state.values.email} />}
     </div>
+  );
+}
+
+function ResendConfirmation({ email }: { email: string }) {
+  const [state, action] = useActionState<FormState, FormData>(resendConfirmation, {});
+  return (
+    <form action={action} className="space-y-2" data-testid="resend-confirmation">
+      <input type="hidden" name="email" value={email} />
+      <FormMessage state={state} />
+      {!state.ok && (
+        <SubmitButton variant="secondary" size="sm" pendingText="Pošiljam …">
+          Pošlji potrditveni mail znova
+        </SubmitButton>
+      )}
+    </form>
   );
 }
