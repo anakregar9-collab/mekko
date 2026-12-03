@@ -46,6 +46,8 @@ async function audit(page: Page, paths: string[], issues: string[], project: str
     if (overflow) issues.push(`${path}: overflow ${overflow}`);
     const axe = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      // Third-party YouTube player markup (loads only where CI has internet).
+      .exclude('iframe[src*="youtube-nocookie.com"]')
       .analyze();
     for (const v of axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical"))
       issues.push(`${path}: ${v.id} → ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
