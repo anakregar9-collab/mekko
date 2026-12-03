@@ -198,7 +198,7 @@ password_requirements = ""
 
 [auth.rate_limit]
 # Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
-email_sent = 2
+email_sent = 100
 # Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
 sms_sent = 30
 # Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
@@ -255,8 +255,16 @@ subject = "Tvoja koda za prijavo v Mekko"
 content_path = "./supabase/templates/magic_link.html"
 
 [auth.email.template.confirmation]
-subject = "Tvoja koda za prijavo v Mekko"
-content_path = "./supabase/templates/magic_link.html"
+subject = "Potrdi svoj račun Mekko"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Mekko: nastavi novo geslo"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.email_change]
+subject = "Mekko: potrdi nov e-poštni naslov"
+content_path = "./supabase/templates/email_change.html"
 
 # [auth.email.template.invite]
 # subject = "You have been invited"

@@ -1,0 +1,22 @@
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; color: #2a1f1a">
+  <h2 style="margin: 0 0 12px">Potrdi nov e-poštni naslov</h2>
+  <p>Za račun Mekko si zahteval/-a spremembo e-pošte na {{ .NewEmail }}.</p>
+  <p style="margin: 24px 0">
+    <a
+      href="{{ .SiteURL }}/auth/potrditev?token_hash={{ .TokenHash }}&type=email_change"
+      style="
+        background: #e0573a;
+        color: #ffffff;
+        padding: 12px 20px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: bold;
+      "
+      >Potrdi spremembo</a
+    >
+  </p>
+  <p style="color: #6b5b52; font-size: 14px">
+    Če spremembe nisi zahteval/-a, to sporočilo prezri in nam piši.
+  </p>
+  <p style="color: #6b5b52; font-size: 12px">Mekko · ustvarjalni dogodki v Sloveniji</p>
+</div>

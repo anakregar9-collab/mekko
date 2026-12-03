@@ -7,6 +7,8 @@ import type { FormState } from "@/components/forms";
 
 export interface AuthState extends FormState {
   mode?: "login" | "register";
+  /** The account exists but the e-mail is not confirmed yet: offer to resend the link. */
+  needsConfirmation?: boolean;
 }
 
 function read(formData: FormData) {
@@ -38,6 +40,14 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   }
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error?.code === "email_not_confirmed") {
+    return {
+      mode: "login",
+      values: { email: raw.email },
+      needsConfirmation: true,
+      message: "E-pošta še ni potrjena. Klikni povezavo v mailu, ki smo ti ga poslali ob registraciji.",
+    };
+  }
   if (error || !data.user) {
     return {
       mode: "login",
@@ -59,7 +69,11 @@ export async function register(_prev: AuthState, formData: FormData): Promise<Au
     return { mode: "register", errors: e, values: { email: raw.email } };
   }
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp(parsed.data);
+  const { data, error } = await supabase.auth.signUp({
+    ...parsed.data,
+    // Used only if the e-mail template links to {{ .ConfirmationURL }}; our templates use /auth/potrditev.
+    options: { emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/potrditev` },
+  });
   if (error) {
     // Log the reason (never the e-mail address) so production issues are visible in the server logs.
     console.error("signup_failed", { status: error.status, code: error.code, message: error.message });
@@ -82,7 +96,10 @@ export async function register(_prev: AuthState, formData: FormData): Promise<Au
     return {
       mode: "register",
       ok: true,
-      message: "Račun je ustvarjen. Potrdi ga s povezavo, ki smo ti jo poslali po e-pošti.",
+      needsConfirmation: true,
+      values: { email: raw.email },
+      message:
+        "Skoraj končano! Poslali smo ti mail s povezavo za potrditev e-pošte. Preveri tudi mapo z neželeno pošto.",
     };
   }
   return continueAfterAuth(data.user.id, formData);
