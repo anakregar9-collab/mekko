@@ -22,7 +22,9 @@ export default function Page() {
           body: (
             <ul>
               <li>
-                <strong>Račun:</strong> e-poštni naslov in geslo (shranjeno samo v zaščiteni obliki).
+                <strong>Račun:</strong> e-poštni naslov in geslo (shranjeno samo v zaščiteni obliki). Če se
+                prijaviš z Googlom, od Googla prejmemo tvoje ime, e-poštni naslov in povezavo do profilne
+                slike; gesla za Google ne vidimo.
               </li>
               <li>
                 <strong>Profil:</strong> ime, uporabniško ime, opis, zanimanja in nastavitev vidnosti.
@@ -110,6 +112,11 @@ export default function Page() {
                 </li>
                 <li>
                   <strong>Resend</strong> (ko bo uveden) – pošiljanje e-pošte.
+                </li>
+                <li>
+                  <strong>Google</strong> – samo če izbereš »Nadaljuj z Googlom«: Google potrdi, da si to ti,
+                  in nam pošlje zgoraj naštete podatke. Za Googlovo obdelavo velja Googlova politika
+                  zasebnosti.
                 </li>
               </ul>
               <p>Podatkov ne prodajamo in jih ne posredujemo oglaševalcem.</p>

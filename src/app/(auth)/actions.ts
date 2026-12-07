@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { credentialsSchema, safeNext } from "@/lib/validation";
@@ -109,4 +110,17 @@ export async function signOut(): Promise<void> {
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/prijava?odjava=1");
+}
+
+/** Google sign-in, step 1: ask Supabase for the Google consent URL and send the browser there. */
+export async function signInWithGoogle(formData: FormData): Promise<never> {
+  const next = safeNext(String(formData.get("naprej") ?? ""));
+  const origin = (await headers()).get("origin") ?? process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${origin}/auth/google?naprej=${encodeURIComponent(next)}` },
+  });
+  if (error || !data.url) redirect("/prijava?napaka=google");
+  redirect(data.url);
 }
