@@ -1902,6 +1902,8 @@ export type Database = {
           legal_form_v1: string | null;
           membership_mode: Database["public"]["Enums"]["membership_mode"];
           name: string;
+          organizer_terms_accepted_at: string | null;
+          organizer_terms_version: string | null;
           slug: string;
           social_links: NonNullable<Json>;
           suspended_at: string | null;
@@ -1927,6 +1929,8 @@ export type Database = {
           legal_form_v1?: string | null;
           membership_mode?: Database["public"]["Enums"]["membership_mode"];
           name: string;
+          organizer_terms_accepted_at?: string | null;
+          organizer_terms_version?: string | null;
           slug: string;
           social_links?: NonNullable<Json>;
           suspended_at?: string | null;
@@ -1951,6 +1955,8 @@ export type Database = {
           legal_form_v1?: string | null;
           membership_mode?: Database["public"]["Enums"]["membership_mode"];
           name?: string;
+          organizer_terms_accepted_at?: string | null;
+          organizer_terms_version?: string | null;
           slug?: string;
           social_links?: NonNullable<Json>;
           suspended_at?: string | null;
@@ -2076,6 +2082,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      accept_organizer_terms: { Args: { p_space: string; p_version: string }; Returns: undefined };
       add_comment: { Args: { p_body: string; p_post: string }; Returns: number };
       add_idea_comment: { Args: { p_body: string; p_idea: string }; Returns: number };
       add_lesson:

@@ -10,6 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { roleLabel, spaceKindLabel } from "@/lib/spaces";
 import { formatAmount } from "@/lib/format";
 import { RequestVerificationForm } from "./verification-form";
+import { OrganizerTermsNotice } from "./organizer-terms-notice";
+import { ORGANIZER_TERMS_VERSION } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Pregled prostora" };
 
@@ -67,6 +69,10 @@ async function Content({ params }: { params: PageProps<"/organizator/[space]">["
         <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight break-words">{space.name}</h1>
         {space.tagline && <p className="text-ink-muted">{space.tagline}</p>}
       </div>
+
+      {space.organizer_terms_version !== ORGANIZER_TERMS_VERSION && (
+        <OrganizerTermsNotice slug={slug} isOwner={role === "owner"} />
+      )}
 
       {space.suspended_at && (
         <p

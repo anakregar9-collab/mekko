@@ -16,6 +16,7 @@ test("community with approval: request, accept, members-only event, announcement
   const name = `Kvačkarski krožek ${uid("")}`;
   await org.goto(`/organizator/nov-prostor?vrsta=community&ime=${encodeURIComponent(name)}`);
   const slug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${slug}$`));
 

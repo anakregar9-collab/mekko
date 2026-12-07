@@ -15,6 +15,7 @@ test("courses: uploaded videos are private, YouTube shows a warning, courses app
 
   await org.goto(`/organizator/nov-prostor?vrsta=solo_creator&ime=${encodeURIComponent(`Video ${uid("")}`)}`);
   const slug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${slug}$`));
   await org.goto(`/organizator/${slug}/tecaji`);

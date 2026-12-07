@@ -6,8 +6,10 @@ export function LegalPage({
   title,
   intro,
   sections,
+  version = TERMS_VERSION,
 }: {
   title: string;
+  version?: string;
   intro: React.ReactNode;
   sections: { id: string; title: string; body: React.ReactNode }[];
 }) {
@@ -22,7 +24,7 @@ export function LegalPage({
         >
           <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           <span>
-            Osnutek v pregledu pri pravniku. Mekko je trenutno v testnem obdobju. Različica {TERMS_VERSION}.
+            Osnutek v pregledu pri pravniku. Mekko je trenutno v testnem obdobju. Različica {version}.
           </span>
         </p>
         <div className="leading-relaxed">{intro}</div>

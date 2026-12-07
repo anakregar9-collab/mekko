@@ -15,6 +15,7 @@ test("account deletion: owners must hand over spaces; members delete, are hidden
 
   await org.goto(`/organizator/nov-prostor?vrsta=studio&ime=${encodeURIComponent(`Izbris ${uid("")}`)}`);
   const slug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${slug}$`));
   await org.goto(`/organizator/${slug}/dogodki/nov`);

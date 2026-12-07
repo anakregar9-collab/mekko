@@ -51,6 +51,7 @@ test("organizer publishes an event, visitor books, organizer notifies and cancel
   // Organizer: space → new event.
   await org.goto(`/organizator/nov-prostor?vrsta=solo_creator&ime=Eva%20${uid("")}`);
   const spaceSlug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${spaceSlug}$`));
   await org.getByRole("link", { name: "Dogodki" }).click();

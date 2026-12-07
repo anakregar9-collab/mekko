@@ -8,6 +8,7 @@ import { requireSpaceRole, requireUser } from "@/lib/auth/dal";
 import { friendlyDbError } from "@/lib/db/errors";
 import { createSpaceSchema, fieldErrors, inviteSchema, updateSpaceSchema } from "@/lib/validation";
 import type { FormState } from "@/components/forms";
+import { ORGANIZER_TERMS_VERSION } from "@/lib/legal";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "");
 
@@ -21,11 +22,19 @@ export async function createSpace(_prev: FormState, formData: FormData): Promise
     tagline: str(formData, "tagline"),
   };
   const parsed = createSpaceSchema.safeParse(raw);
-  if (!parsed.success)
-    return { errors: fieldErrors(parsed.error), values: raw, message: "Preveri označena polja." };
+  const termsAccepted = formData.get("organizer_terms") === "on";
+  if (!parsed.success || !termsAccepted)
+    return {
+      errors: {
+        ...(parsed.success ? {} : fieldErrors(parsed.error)),
+        ...(termsAccepted ? {} : { organizer_terms: "Za odprtje prostora sprejmi Pogoje za organizatorje." }),
+      },
+      values: raw,
+      message: "Preveri označena polja.",
+    };
   const d = parsed.data;
   const supabase = await createClient();
-  const { error } = await supabase.rpc("create_space", {
+  const { data: spaceId, error } = await supabase.rpc("create_space", {
     p_kind: d.kind,
     p_name: d.name,
     p_slug: d.slug,
@@ -36,8 +45,33 @@ export async function createSpace(_prev: FormState, formData: FormData): Promise
     const msg = friendlyDbError(error);
     return { errors: error.code === "23505" ? { slug: msg } : undefined, message: msg, values: raw };
   }
+  // If this fails the space still exists; its overview then asks the owner to accept.
+  const { error: termsError } = await supabase.rpc("accept_organizer_terms", {
+    p_space: spaceId,
+    p_version: ORGANIZER_TERMS_VERSION,
+  });
+  if (termsError) console.error("organizer_terms_accept_failed", { code: termsError.code });
   revalidatePath("/organizator", "layout");
   redirect(`/organizator/${d.slug}`);
+}
+
+/** The owner accepts the current organizer agreement for an existing space. */
+export async function acceptOrganizerTerms(
+  slug: string,
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const { space } = await requireSpaceRole(slug, "owner");
+  if (formData.get("organizer_terms") !== "on")
+    return { errors: { organizer_terms: "Označi, da sprejemaš Pogoje za organizatorje." } };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("accept_organizer_terms", {
+    p_space: space.id,
+    p_version: ORGANIZER_TERMS_VERSION,
+  });
+  if (error) return { message: friendlyDbError(error) };
+  revalidatePath(`/organizator/${slug}`, "layout");
+  return { ok: true, message: "Hvala! Pogoji za organizatorje so sprejeti." };
 }
 
 export async function updateSpace(slug: string, _prev: FormState, formData: FormData): Promise<FormState> {

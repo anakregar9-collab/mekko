@@ -12,6 +12,7 @@ async function organizerWithEvent(org: Page, name: string) {
     `/organizator/nov-prostor?vrsta=solo_creator&ime=${encodeURIComponent(`${name} ${uid("")}`)}`,
   );
   const spaceSlug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${spaceSlug}$`));
   await org.goto(`/organizator/${spaceSlug}/dogodki/nov`);

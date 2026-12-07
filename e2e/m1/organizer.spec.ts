@@ -23,6 +23,7 @@ test("owner creates a space, invites an admin, demotes to staff; outsiders are l
   await owner.getByLabel("Ime prostora").fill(name);
   const slug = await owner.getByLabel("Spletni naslov").inputValue();
   expect(slug).toMatch(/^glinena-hisa-/);
+  await owner.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await owner.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(owner).toHaveURL(new RegExp(`/organizator/${slug}$`));
   await expect(owner.getByRole("heading", { name })).toBeVisible();
@@ -80,6 +81,7 @@ test("space form validates slug and kind", async ({ page }) => {
   await page.goto("/organizator/nov-prostor");
   await page.getByLabel("Ime prostora").fill("X");
   await page.getByLabel("Spletni naslov").fill("nov-prostor");
+  await page.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await page.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(page.getByText("Izberi vrsto prostora.")).toBeVisible();
   await expect(page.getByText("Vsaj 2 znaka.")).toBeVisible();

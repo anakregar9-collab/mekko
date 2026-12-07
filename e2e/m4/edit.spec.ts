@@ -15,6 +15,7 @@ test("organizer edits a published event; capacity guard; attendees learn about a
 
   await org.goto(`/organizator/nov-prostor?vrsta=studio&ime=${encodeURIComponent(`Urejanje ${uid("")}`)}`);
   const spaceSlug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${spaceSlug}$`));
   await org.goto(`/organizator/${spaceSlug}/dogodki/nov`);

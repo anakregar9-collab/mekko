@@ -115,6 +115,13 @@ export default function Page() {
                   dogodka in v skladu z zakonodajo o varstvu osebnih podatkov.
                 </li>
                 <li>Mekko za objavo dogodkov in prijave v testnem obdobju ne zaračunava provizije.</li>
+                <li>
+                  Podrobneje delo organizatorjev ureja dogovor{" "}
+                  <Link href="/pogoji-za-organizatorje" className="font-semibold text-brand-strong underline">
+                    Pogoji za organizatorje
+                  </Link>
+                  , ki ga lastnik sprejme ob odprtju prostora.
+                </li>
               </ul>
             </>
           ),
