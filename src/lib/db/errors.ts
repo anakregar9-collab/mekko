@@ -23,6 +23,8 @@ const messages: Record<string, string> = {
   invalid_legal_form: "Izberi pravni status.",
   acknowledgement_required: "Za shranjevanje potrdi, da razumeš svojo odgovornost.",
   capacity_below_bookings: "Število mest ne more biti manjše od števila že prijavljenih oseb.",
+  organizer_terms_required:
+    "Lastnik prostora mora najprej sprejeti Pogoje za organizatorje (Pregled prostora). Do takrat ostane osnutek.",
   payment_terms_locked: "Cene in pogojev plačila po objavi ni mogoče spremeniti.",
 };
 

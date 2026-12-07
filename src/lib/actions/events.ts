@@ -150,6 +150,10 @@ export async function createEvent(
   const d = parsed.data;
   if (d.members_only && space.membership_mode === "none")
     return { errors: { members_only: MEMBERS_OFF }, values: echo, message: "Preveri označena polja." };
+  // Publishing needs the organizer agreement (guarded again in the database); say so before creating anything.
+  if (formData.get("publish") === "1" && !space.organizer_terms_version) {
+    return { values: echo, message: friendlyDbError({ message: "organizer_terms_required" }) };
+  }
   // Paid events need the organizer's legal status (checked again in publish_event); fail before creating a draft.
   if (d.registration_mode === "native" && d.payment_mode === "manual" && !space.legal_form) {
     return {

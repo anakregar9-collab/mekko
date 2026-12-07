@@ -8,6 +8,8 @@ import { ljubljanaToISO, priceToCents } from "@/lib/format";
 import type { FormState } from "@/components/forms";
 
 const errors: Record<string, string> = {
+  organizer_terms_required:
+    "Lastnik prostora mora najprej sprejeti Pogoje za organizatorje (Pregled prostora). Do takrat ostane osnutek.",
   legal_info_required: "Za prodajo kart najprej v Nastavitvah prostora izpolni pravni status organizatorja.",
   pass_not_available: "Ta karta ni več na voljo.",
   pass_already_requested: "To karto si že naročil/-a – čaka na potrditev plačila.",

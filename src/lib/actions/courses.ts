@@ -12,6 +12,8 @@ import { isVideoPathForCourse } from "@/lib/video";
 import type { FormState } from "@/components/forms";
 
 const errors: Record<string, string> = {
+  organizer_terms_required:
+    "Lastnik prostora mora najprej sprejeti Pogoje za organizatorje (Pregled prostora). Do takrat ostane osnutek.",
   legal_info_required:
     "Za plačljiv tečaj najprej v Nastavitvah prostora izpolni pravni status organizatorja.",
   course_needs_lessons: "Za objavo dodaj vsaj eno lekcijo z videom.",

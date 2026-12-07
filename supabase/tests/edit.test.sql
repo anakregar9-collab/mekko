@@ -3,6 +3,11 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(7);
 
+-- M13: publishing needs an accepted organizer agreement; spaces in this test accept it on creation (rolled back).
+create function pg_temp.accept_terms() returns trigger language plpgsql as $t$
+begin new.organizer_terms_version := 'pgtap'; return new; end $t$;
+create trigger pgtap_accept_terms before insert on public.spaces for each row execute function pg_temp.accept_terms();
+
 create temp table ids (name text primary key, id text);
 grant select, insert on ids to authenticated, anon;
 create function pg_temp.mk_user(p_handle text) returns uuid language plpgsql as $$

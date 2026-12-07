@@ -22,6 +22,7 @@ export function OrganizerTermsNotice({ slug, isOwner }: { slug: string; isOwner:
       <p className="text-sm">
         Pogoji opisujejo, kaj Mekko je (posrednik, ki ne prejema denarja) in za kaj odgovarja organizator:
         plačila, računi, vračila in podatki udeležencev.{" "}
+        <strong>Dokler jih lastnik ne potrdi, ni mogoče objaviti dogodkov, kart in tečajev.</strong>{" "}
         <Link href="/pogoji-za-organizatorje" className="font-semibold underline">
           Preberi pogoje
         </Link>
