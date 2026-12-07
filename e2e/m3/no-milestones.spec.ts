@@ -6,6 +6,7 @@ test("live pages show no internal milestone labels", async ({ page }) => {
   await signUp(page, "Preverjalka Oznak");
   await page.goto(`/organizator/nov-prostor?vrsta=studio&ime=${encodeURIComponent(`Oznake ${uid("")}`)}`);
   const slug = await page.getByLabel("Spletni naslov").inputValue();
+  await page.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await page.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(page).toHaveURL(new RegExp(`/organizator/${slug}$`));
 

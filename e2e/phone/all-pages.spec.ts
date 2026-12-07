@@ -66,6 +66,7 @@ test("every page fits the screen and has no serious accessibility issues", async
   // Space + published event
   await page.goto(`/organizator/nov-prostor?vrsta=community&ime=${encodeURIComponent(`Pregled ${uid("")}`)}`);
   const slug = await page.getByLabel("Spletni naslov").inputValue();
+  await page.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await page.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(page).toHaveURL(new RegExp(`/organizator/${slug}$`));
   await page.goto(`/organizator/${slug}/dogodki/nov`);
@@ -261,6 +262,7 @@ test("every page fits the screen and has no serious accessibility issues", async
       "/prijava",
       "/pozabljeno-geslo",
       "/pogoji",
+      "/pogoji-za-organizatorje",
     ],
     issues,
     `${project}-guest`,

@@ -14,6 +14,7 @@ test("recorded course: preview for everyone, paid lessons unlock after the organ
     `/organizator/nov-prostor?vrsta=solo_creator&ime=${encodeURIComponent(`Akvarel ${uid("")}`)}`,
   );
   const slug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${slug}$`));
   await org.goto(`/organizator/${slug}/nastavitve`);

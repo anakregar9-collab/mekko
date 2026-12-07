@@ -10,6 +10,7 @@ async function createEvent(org: Page, opts: { kind: string; capacity?: string; m
     `/organizator/nov-prostor?vrsta=${opts.kind}&ime=${encodeURIComponent(`Termini ${uid("")}`)}`,
   );
   const spaceSlug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${spaceSlug}$`));
   await org.goto(`/organizator/${spaceSlug}/dogodki/nov`);

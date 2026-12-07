@@ -12,6 +12,7 @@ test("discovery shows 24 events at a time; Pokaži več keeps the search and sea
   await signUp(org, "Organizatorka Mnogih");
   await org.goto(`/organizator/nov-prostor?vrsta=studio&ime=${encodeURIComponent(`Mnogo ${uid("")}`)}`);
   const slug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${slug}$`));
 

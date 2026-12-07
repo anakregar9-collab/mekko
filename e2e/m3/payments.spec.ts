@@ -16,6 +16,7 @@ test("manual payment: reserve, organizer confirms receipt or releases the seat",
 
   await org.goto(`/organizator/nov-prostor?vrsta=studio&ime=${encodeURIComponent(`Statve ${uid("")}`)}`);
   const spaceSlug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${spaceSlug}$`));
   // Paid events need the organizer's legal status first.

@@ -44,11 +44,31 @@ Po 10 min – nekaj urah Vercel sam izda HTTPS certifikat.
 ## 4. Vercel → Settings → Environment Variables (Production)
 - `NEXT_PUBLIC_SITE_URL` = `https://mekko.eu` → potem Redeploy.
 
+## 4b. Prijava z Googlom (približno 10 minut)
+Gumb »Nadaljuj z Googlom« je v aplikaciji pripravljen, a skrit, dokler Google ni nastavljen.
+1. Odpri https://console.cloud.google.com in ustvari projekt **Mekko**.
+2. **Google Auth Platform → Branding**: ime aplikacije `Mekko`, e-pošta za podporo (tvoja), po želji logotip.
+   Pod *Authorized domains* dodaj `mekko.eu` in `supabase.co`. Povezavi na pogoje: `https://mekko.eu/pogoji`,
+   zasebnost: `https://mekko.eu/zasebnost`.
+3. **Audience**: *External* → **Publish app** (»In production«). Za ime in e-pošto Google ne zahteva pregleda.
+4. **Clients → Create client** → *Web application*, ime `Mekko`:
+   - *Authorized JavaScript origins*: `https://mekko.eu`, `https://mekko-movella.vercel.app`
+   - *Authorized redirect URIs*: `https://ahiojayknfjvorokscfh.supabase.co/auth/v1/callback`
+   - Create → skopiraj **Client ID** in **Client secret** (secret je geslo — nikoli v klepet).
+5. **Supabase → Authentication → Sign In / Providers → Google**: vklopi, prilepi Client ID in Client secret, Save.
+6. **Supabase → Authentication → URL Configuration → Redirect URLs**: mora vsebovati
+   `https://mekko-movella.vercel.app/**` in `https://mekko.eu/**` (sicer te Google vrne na napačno stran).
+7. Sporoči mi → v Vercel nastavim `NEXT_PUBLIC_GOOGLE_LOGIN=1` in objavim; gumb se prikaže.
+
+Na Googlovem zaslonu za izbiro računa bo pisalo »nadaljuj na ahiojayknfjvorokscfh.supabase.co«. Da bi pisalo
+mekko.eu, rabi Supabase lastno domeno (plačljiv dodatek na Pro paketu) — za začetek ni nujno.
+
 ## 5. Preizkus (5 minut)
 1. V zasebnem oknu odpri https://mekko.eu → Prijava → Nov račun z drugim e-naslovom.
 2. Mail »Potrdi svoj račun Mekko« mora priti (preveri tudi neželeno pošto) → klik → onboarding.
 3. Odjava → »Pozabljeno geslo?« → mail → nastavi novo geslo → prijava z novim geslom.
-4. Sporoči mi, če kaj ne dela — preverim dnevnike.
+4. Ko je Google nastavljen: odjava → »Nadaljuj z Googlom« → izberi račun → pri prvem vstopu onboarding (pogoji, uporabniško ime).
+5. Sporoči mi, če kaj ne dela — preverim dnevnike.
 
 ## Še odprto pred javnim zagonom
 - Podatki upravljavca (ime podjetja/s.p., naslov, davčna) v Pogojih in Zasebnosti so še nadomestki → pravni pregled.

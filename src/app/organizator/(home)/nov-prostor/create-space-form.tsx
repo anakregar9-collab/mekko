@@ -5,6 +5,7 @@ import { describedBy, Field, FormMessage, inputCls, SubmitButton, type FormState
 import { createSpace } from "@/lib/actions/spaces";
 import { slugify } from "@/lib/slug";
 import { spaceKinds, type SpaceKind } from "@/lib/spaces";
+import { OrganizerTermsCheckbox } from "@/components/legal/organizer-terms-checkbox";
 
 export function CreateSpaceForm({
   defaultKind,
@@ -99,6 +100,8 @@ export function CreateSpaceForm({
           <input id="tagline" name="tagline" maxLength={140} defaultValue={v?.tagline} className={inputCls} />
         </Field>
       </div>
+
+      <OrganizerTermsCheckbox error={e.organizer_terms} />
 
       <SubmitButton size="lg" pendingText="Ustvarjam …" className="w-full sm:w-auto">
         Ustvari prostor

@@ -8,6 +8,7 @@ function dateInDays(days: number): string {
 async function newSpace(org: Page, name: string) {
   await org.goto(`/organizator/nov-prostor?vrsta=studio&ime=${encodeURIComponent(`${name} ${uid("")}`)}`);
   const slug = await org.getByLabel("Spletni naslov").inputValue();
+  await org.getByRole("checkbox", { name: /Pogoje za organizatorje/ }).check();
   await org.getByRole("button", { name: "Ustvari prostor" }).click();
   await expect(org).toHaveURL(new RegExp(`/organizator/${slug}$`));
   return slug;
