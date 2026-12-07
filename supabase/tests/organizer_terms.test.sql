@@ -1,7 +1,7 @@
 -- M12: only the space owner accepts the organizer agreement; acceptance is stored and audited.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(9);
+select plan(17);
 
 create temp table ids (name text primary key, id text);
 grant select, insert on ids to authenticated, anon;
@@ -41,6 +41,28 @@ select pg_temp.act_as('own');
 select is((select organizer_terms_version from public.spaces where id = pg_temp.id('space')), null,
   'a new space starts without an accepted organizer agreement');
 
+-- M13 gate: nothing goes public before acceptance.
+with e as (insert into public.events (space_id, created_by, slug, title)
+  values (pg_temp.id('space'), auth.uid(), 'pogoji-dogodek-pgtap', 'Pogoji dogodek') returning id)
+insert into ids select 'event', id::text from e;
+insert into public.event_occurrences (event_id, starts_at, ends_at)
+  values (pg_temp.id('event'), now() + interval '3 days', now() + interval '3 days 2 hours');
+select throws_ok($$ select public.publish_event(pg_temp.id('event')) $$, 'P0001', 'organizer_terms_required',
+  'an event cannot be published before the agreement is accepted');
+select lives_ok($$ insert into public.courses (space_id, slug, title, created_by)
+  values (pg_temp.id('space'), 'pogoji-tecaj-pgtap', 'Pogoji tečaj', auth.uid()) $$,
+  'a draft course can still be prepared');
+select public.add_lesson((select id from public.courses where slug = 'pogoji-tecaj-pgtap'), 'Uvod', 'dQw4w9WgXcQ', null, true);
+select throws_ok($$ update public.courses set status = 'published' where slug = 'pogoji-tecaj-pgtap' $$,
+  'P0001', 'organizer_terms_required', 'a course cannot be published before the agreement is accepted');
+select pg_temp.act_root();
+select lives_ok($$ update public.spaces set legal_form = 'private' where id = pg_temp.id('space') $$,
+  'setup: legal status (so only the agreement is missing for passes)');
+select pg_temp.act_as('own');
+select throws_ok($$ insert into public.pass_types (space_id, name, visits, price_cents, validity_days, payment_instructions, created_by)
+  values (pg_temp.id('space'), '5 obiskov', 5, 5000, 60, 'IBAN SI56 TEST', auth.uid()) $$,
+  'P0001', 'organizer_terms_required', 'a pass cannot go on sale before the agreement is accepted');
+
 select pg_temp.act_as('adm');
 select throws_ok($$ select public.accept_organizer_terms(pg_temp.id('space'), 'v1') $$, '42501', null,
   'a space admin cannot accept for the owner');
@@ -58,6 +80,12 @@ select lives_ok($$ select public.accept_organizer_terms(pg_temp.id('space'), '20
   'the owner accepts');
 select is((select organizer_terms_version from public.spaces where id = pg_temp.id('space')), '2026-12-07-osnutek',
   'the accepted version is stored and visible to the team');
+select lives_ok($$ select public.publish_event(pg_temp.id('event')) $$, 'after acceptance the event can be published');
+select lives_ok($$ update public.courses set status = 'published' where slug = 'pogoji-tecaj-pgtap' $$,
+  'after acceptance the course can be published');
+select lives_ok($$ insert into public.pass_types (space_id, name, visits, price_cents, validity_days, payment_instructions, created_by)
+  values (pg_temp.id('space'), '5 obiskov', 5, 5000, 60, 'IBAN SI56 TEST', auth.uid()) $$,
+  'after acceptance a pass can go on sale');
 select throws_ok($$ update public.spaces set organizer_terms_version = 'ponaredek' where id = pg_temp.id('space') $$,
   '42501', null, 'the version cannot be written directly, only through the function');
 
